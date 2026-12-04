@@ -1,4 +1,5 @@
 import SwiftUI
+
 struct BarraFER: ViewModifier {
     let onBusqueda: () -> Void
     let onNotificaciones: () -> Void
@@ -7,13 +8,7 @@ struct BarraFER: ViewModifier {
         content
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Image("FERLogo")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 50, height: 50)
-                }
-                .sharedBackgroundVisibility(.hidden)
+                logoItem
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     Button(action: onBusqueda) {
                         Image(systemName: "magnifyingglass")
@@ -29,6 +24,27 @@ struct BarraFER: ViewModifier {
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .tint(.white)
+    }
+
+    @ToolbarContentBuilder
+    private var logoItem: some ToolbarContent {
+        if #available(iOS 26, *) {
+            ToolbarItem(placement: .navigationBarLeading) {
+                logo
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .navigationBarLeading) {
+                logo
+            }
+        }
+    }
+
+    private var logo: some View {
+        Image("FERLogo")
+            .resizable()
+            .scaledToFit()
+            .frame(width: 50, height: 50)
     }
 }
 
